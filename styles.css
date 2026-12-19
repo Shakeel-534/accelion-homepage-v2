@@ -13,3 +13,7 @@
 
 /* Official ACCELION brand lockup */
 .header .brand{display:flex;align-items:center;min-width:205px}.header .brand-logo{display:block;width:205px;height:auto;max-height:58px;object-fit:contain;filter:brightness(0) invert(1)}.header .brand-logo[hidden]{display:none}.header .brand-fallback{color:#fff;font-size:20px;line-height:1.1}.header .brand-fallback small{display:block;font-size:8px;letter-spacing:1px;color:#a9b3c5;margin-top:5px}@media(max-width:580px){.header .brand-logo{width:165px}.header .brand{min-width:165px}}
+
+/* Final ACCELION logo is supplied as a transparent blue-gradient icon with white wordmark. Preserve its native colors on dark header. */
+.header .brand-logo{filter:none;object-fit:contain;object-position:left center;width:200px;max-height:58px}
+@media(max-width:580px){.header .brand-logo{width:165px}}
