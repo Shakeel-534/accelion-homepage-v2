@@ -3,6 +3,9 @@ const toggle=document.querySelector('.menu');
 const nav=document.querySelector('#nav');
 const dropdowns=[...document.querySelectorAll('.nav-dropdown')];
 const mobile=()=>window.matchMedia('(max-width:950px)').matches;
+const header=document.querySelector('.header');
+const setPointer=dropdown=>{const trigger=dropdown.querySelector('.nav-link');const mega=dropdown.querySelector('.mega');if(!trigger||!mega||mobile())return;const box=trigger.getBoundingClientRect();const menu=mega.getBoundingClientRect();mega.style.setProperty('--menu-pointer',Math.max(24,Math.min(menu.width-24,box.left+box.width/2-menu.left))+'px')};
+dropdowns.forEach(d=>{d.addEventListener('mouseenter',()=>setPointer(d));d.addEventListener('focusin',()=>setPointer(d))});
 const closeMenu=()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');dropdowns.forEach(d=>d.classList.remove('is-open'))};
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});
 nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
