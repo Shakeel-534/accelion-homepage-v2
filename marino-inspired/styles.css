@@ -537,3 +537,25 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 @media(max-width:850px){.why-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.why-feature:nth-child(3){border-right:1px solid #dfe8f2}.why-feature:nth-child(even){border-right:0}.why-feature:nth-child(odd){padding-left:0}}
 @media(max-width:575.98px){.why-feature-grid{grid-template-columns:1fr}.why-feature,.why-feature:nth-child(3),.why-feature:nth-child(4){min-height:0;border-right:0;border-bottom:1px solid #dfe8f2;padding:22px 0}.why-feature:last-child{border-bottom:0}.why-icon{width:72px;height:72px}}
 @media(prefers-reduced-motion:reduce){.why-icon::after{animation:none}}
+
+
+/* Section 6: ACCELION logo-blue to cyan gradient background, with legible white typography. */
+.why-accelion{background:linear-gradient(115deg,#24449a 0%,#3863d6 49%,#40bcd2 100%)!important;color:#fff!important}
+.why-accelion::before{opacity:.17;background-image:radial-gradient(circle at 85% 20%,rgba(255,255,255,.25),transparent 42%),radial-gradient(circle at 12% 90%,rgba(255,255,255,.18),transparent 35%)}
+.why-accelion::after{border-color:rgba(255,255,255,.18);box-shadow:0 0 0 85px rgba(255,255,255,.035),0 0 0 170px rgba(255,255,255,.025)}
+.why-accelion .eyebrow{color:#e5f8ff!important}
+.why-accelion .logo-heading-eyebrow::after{border-color:rgba(255,255,255,.55);border-top-color:#fff}
+.why-accelion h2,.why-feature h3{color:#fff!important}
+.why-accelion h2 em{color:#baf5ff}
+.why-heading>p,.why-feature p{color:rgba(255,255,255,.89)}
+.why-feature-grid{border-top-color:rgba(255,255,255,.28)}
+.why-feature-grid::before{background:linear-gradient(90deg,#fff,#baf5ff)}
+.why-feature,.why-feature:hover,.why-feature:focus-visible{border-right-color:rgba(255,255,255,.23)}
+.why-icon{background:rgba(255,255,255,.96);color:#3863d6;box-shadow:0 8px 25px rgba(17,43,110,.16)}
+.why-icon::after{border-color:rgba(255,255,255,.65)}
+.why-feature:hover .why-icon,.why-feature:focus-visible .why-icon{background:linear-gradient(135deg,#dceaff,#c5f2f7);color:#2255bc}
+.why-count,.why-bottom-label{color:#d8f8ff}
+.why-bottom-label span{color:#fff}
+.why-cta{background:#fff;color:#2456ba!important}
+@media(max-width:850px){.why-feature:nth-child(3){border-right-color:rgba(255,255,255,.23)}}
+@media(max-width:575.98px){.why-feature,.why-feature:nth-child(3),.why-feature:nth-child(4){border-bottom-color:rgba(255,255,255,.23)}}
