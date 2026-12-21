@@ -173,3 +173,23 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 .challenge-ref .challenge-label-col{justify-content:flex-start;padding-top:10px}
 @media(max-width:991.98px){.challenge-ref .challenge-section-heading .challenge-statement{font-size:clamp(32px,5.6vw,56px)}}
 @media(max-width:767.98px){.challenge-ref .challenge-section-heading{margin-bottom:25px}.challenge-ref .challenge-section-heading .challenge-statement{font-size:clamp(29px,7.3vw,42px);line-height:1.2}}
+
+/* Business Challenge — editorial B2B composition inspired by supplied reference. */
+.challenge-bop{position:relative;isolation:isolate;overflow:hidden;background:#fff;padding-top:clamp(85px,10vw,160px);padding-bottom:clamp(90px,10vw,160px);color:#202936}
+.challenge-bop .challenge-bop-art{position:absolute;z-index:-1;right:-4%;top:-7%;width:min(58%,900px);height:auto;color:#eef3f8;pointer-events:none}
+.challenge-bop .challenge-bop-art svg{display:block;width:100%;height:auto}
+.challenge-bop-intro{max-width:900px}
+.challenge-bop-symbol{display:block;width:25px;height:25px;color:#3863d6;margin-bottom:19px}
+.challenge-bop-symbol svg{width:100%;height:100%}
+.challenge-bop .eyebrow{display:block;color:#3863d6;font-size:clamp(12px,.95vw,15px);font-weight:800;letter-spacing:.11em;margin-bottom:24px}
+.challenge-bop .challenge-bop-title{font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(37px,4.1vw,72px);line-height:1.12;letter-spacing:-.055em;font-weight:750;color:#202936;margin:0;max-width:930px}
+.challenge-bop .challenge-bop-title strong{font-weight:800}
+.challenge-bop-rule{display:block;width:clamp(180px,22vw,355px);height:7px;margin:37px 0 34px;background:linear-gradient(90deg,#3863d6,#40bcd2)}
+.challenge-bop-copy{max-width:730px}
+.challenge-bop-copy p{font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(16px,1.15vw,20px);line-height:1.8;font-weight:500;color:#536073;margin:0 0 18px}
+.challenge-bop-copy p:last-child{margin-bottom:0}.challenge-bop-copy strong{color:#202936;font-weight:750}
+.challenge-bop-link{display:inline-flex;align-items:center;justify-content:center;gap:24px;background:linear-gradient(105deg,#3863d6,#40bcd2);color:white;text-decoration:none;border-radius:100px;padding:15px 26px;margin-top:32px;font-size:14px;font-weight:700;transition:transform .2s ease}
+.challenge-bop-link:hover{color:white;transform:translateY(-3px)}
+@media(max-width:991.98px){.challenge-bop .challenge-bop-art{width:85%;right:-30%;top:10%;opacity:.6}.challenge-bop .challenge-bop-title{font-size:clamp(34px,5.8vw,58px)}.challenge-bop-rule{margin:28px 0 30px}}
+@media(max-width:767.98px){.challenge-bop{padding-top:75px;padding-bottom:80px}.challenge-bop .challenge-bop-art{width:120%;right:-70%;top:5%;opacity:.4}.challenge-bop .challenge-bop-title{font-size:clamp(32px,8vw,45px)}.challenge-bop-copy p{font-size:16px;line-height:1.7}.challenge-bop-rule{height:5px}}
+@media(prefers-reduced-motion:reduce){.challenge-bop-link{transition:none}}
