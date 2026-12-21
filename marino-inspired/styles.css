@@ -438,3 +438,22 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 @media(min-width:992px){.industries-story.is-story-pinned .industries-story-list::before{left:45px}.industries-story.is-story-pinned .industries-story-list::after{left:32px}}
 @media(max-width:991.98px){.industries-story-list::before,.industries-story-list::after{display:none}}
 @media(prefers-reduced-motion:reduce){.industries-story-list::after{transition:none}}
+
+/* Unified ACCELION section-heading emblem: stable logo with rotating orbit. */
+.section .logo-heading-eyebrow{
+  position:relative!important;display:block!important;width:fit-content;
+  padding-top:56px!important;margin-top:0!important;
+}
+.section .logo-heading-eyebrow::before{
+  content:"";position:absolute;top:5px;left:5px;width:34px;height:34px;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%233863d6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2340bcd2%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M20%209%209%2029%22%20stroke%3D%22%233863d6%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28%2017%2039%2036%22%20stroke%3D%22%2340bcd2%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M11%2036H35%22%20stroke%3D%22url(%23a)%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+  z-index:2;animation:accelion-mark-float 4s ease-in-out infinite;
+}
+.section .logo-heading-eyebrow::after{
+  content:"";position:absolute;top:0;left:0;width:44px;height:44px;
+  border:1.5px dashed #8bcce9;border-top-color:#3863d6;border-right-color:#40bcd2;
+  border-radius:50%;animation:accelion-orbit 12s linear infinite;
+}
+@keyframes accelion-orbit{to{transform:rotate(360deg)}}
+@keyframes accelion-mark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.section .logo-heading-eyebrow::before,.section .logo-heading-eyebrow::after{animation:none!important}}
