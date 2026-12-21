@@ -63,3 +63,17 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
     });
   });
 }
+
+
+// Section 5: staggered industry-card entrance. Hover motion stays CSS-only.
+if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.from('#industries .industry-col', {
+    y: 52,
+    autoAlpha: 0,
+    duration: 0.85,
+    stagger: 0.11,
+    ease: 'power3.out',
+    clearProps: 'transform,opacity,visibility',
+    scrollTrigger: { trigger: '#industries .industries-grid', start: 'top 86%', once: true }
+  });
+}
