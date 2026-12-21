@@ -54,6 +54,7 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
   if (!steps.length) return;
   const number = section.querySelector('.industry-progress-current');
   const fill = section.querySelector('.industry-progress-fill');
+  const list = section.querySelector('.industries-story-list');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = -1;
   let visible = false;
@@ -70,9 +71,23 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
     });
     if (number) number.textContent = String(next + 1).padStart(2, '0');
     if (fill) fill.style.transform = 'scaleX(' + ((next + 1) / steps.length) + ')';
-    section.style.setProperty('--story-position', ((next + .5) / steps.length * 100) + '%');
+    // Align the timeline indicator with the actual hovered industry's icon.
+    if (list) {
+      const icon = steps[next].querySelector('.industry-story-icon') || steps[next];
+      const listRect = list.getBoundingClientRect();
+      const iconRect = icon.getBoundingClientRect();
+      list.style.setProperty('--story-position', (iconRect.top + iconRect.height / 2 - listRect.top) + 'px');
+    }
   };
   activate(0);
+  window.addEventListener('resize', () => { if (current >= 0) activatePosition(current); }, { passive: true });
+  function activatePosition(index) {
+    if (!list) return;
+    const icon = steps[index].querySelector('.industry-story-icon') || steps[index];
+    const listRect = list.getBoundingClientRect();
+    const iconRect = icon.getBoundingClientRect();
+    list.style.setProperty('--story-position', (iconRect.top + iconRect.height / 2 - listRect.top) + 'px');
+  }
   const visibilityObserver = new IntersectionObserver(entries => {
     visible = entries[0]?.isIntersecting ?? false;
   }, { threshold: .25 });
@@ -85,6 +100,9 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
     if (!section.contains(event.relatedTarget)) paused = false;
   });
   steps.forEach((step, i) => {
+    step.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') { markInteraction(); activate(i); }
+    });
     step.addEventListener('click', () => { markInteraction(); activate(i); });
     step.addEventListener('focus', () => { markInteraction(); activate(i); });
   });
