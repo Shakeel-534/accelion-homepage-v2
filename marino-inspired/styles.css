@@ -559,3 +559,12 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 .why-cta{background:#fff;color:#2456ba!important}
 @media(max-width:850px){.why-feature:nth-child(3){border-right-color:rgba(255,255,255,.23)}}
 @media(max-width:575.98px){.why-feature,.why-feature:nth-child(3),.why-feature:nth-child(4){border-bottom-color:rgba(255,255,255,.23)}}
+
+
+/* Section 4: clean title-left, line icon-right layout (no step numbers). */
+.approach-process-step{padding-top:clamp(26px,2vw,34px)!important}
+.approach-process-step h3{padding-right:76px;min-height:70px;display:flex;align-items:center;margin-bottom:12px}
+.approach-process-icon{right:22px;top:20px;background:transparent!important;box-shadow:none!important;border-radius:0!important;width:64px;height:64px}
+.approach-process-icon img{width:54px;height:54px;object-fit:contain}
+.approach-process-step:hover .approach-process-icon{box-shadow:none!important}
+@media(max-width:575.98px){.approach-process-step h3{min-height:60px;padding-right:66px}.approach-process-icon{right:16px;top:17px;width:58px;height:58px}.approach-process-icon img{width:48px;height:48px}}
