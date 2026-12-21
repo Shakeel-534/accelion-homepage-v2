@@ -463,3 +463,14 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 @keyframes accelion-orbit{to{transform:rotate(360deg)}}
 @keyframes accelion-mark-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.section .logo-heading-eyebrow::before,.section .logo-heading-eyebrow::after{animation:none!important}}
+
+
+/* Industries accordion: compact timeline rows, expand details only on hover/focus/tap. */
+.industries-story .industry-story-step{min-height:82px;grid-template-columns:64px minmax(0,1fr);padding:14px 20px;opacity:1;transform:none;align-items:center;transition:background .3s,border-color .3s,box-shadow .3s,padding .3s}
+.industries-story .industry-story-step:not(.is-active) .industry-story-copy p,.industries-story .industry-story-step:not(.is-active) .industry-story-image{display:none!important}
+.industries-story .industry-story-step:not(.is-active) .industry-story-copy h3{margin-bottom:0}
+.industries-story .industry-story-step.is-active{grid-template-columns:64px minmax(0,1fr) 145px;min-height:165px;padding:20px;opacity:1;transform:none}
+.industries-story .industry-story-step.is-active .industry-story-copy p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.industries-story .industry-story-step.is-active .industry-story-image{display:block;height:118px}
+@media(max-width:1199px){.industries-story .industry-story-step.is-active{grid-template-columns:56px minmax(0,1fr) 100px}.industries-story .industry-story-step.is-active .industry-story-image{height:100px}}
+@media(max-width:575.98px){.industries-story .industry-story-step{grid-template-columns:50px minmax(0,1fr);padding:14px;min-height:76px}.industries-story .industry-story-step.is-active{grid-template-columns:50px minmax(0,1fr);padding:16px}.industries-story .industry-story-step.is-active .industry-story-image{grid-column:1/-1;height:145px}}
