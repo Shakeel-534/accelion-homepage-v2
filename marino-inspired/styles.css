@@ -78,3 +78,42 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 
 /* ACCELION editorial capability strip: Web Ignite-inspired, original branding */
 .capability-marquee{background:#0b1523!important;color:#fff!important;overflow:hidden;padding:22px 0!important;border:0;position:relative}.capability-marquee .capability-track{display:flex!important;align-items:center;width:max-content;gap:0;animation:accelionMarquee 34s linear infinite!important}.capability-group{display:flex;align-items:center;flex:none;gap:42px;padding-right:42px}.capability-item{display:inline-flex;align-items:center;gap:32px;white-space:nowrap;font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(25px,3.2vw,49px);font-weight:800;line-height:1.2;letter-spacing:-.045em}.capability-item svg{width:24px;height:24px;flex:none;color:#4293e8}.capability-item.capability-outline>span{-webkit-text-stroke:1.3px #b2c0d2;color:transparent}.capability-marquee:hover .capability-track{animation-play-state:paused!important}@keyframes accelionMarquee{to{transform:translateX(-50%)}}@media(max-width:767.98px){.capability-marquee{padding:18px 0!important}.capability-group{gap:25px;padding-right:25px}.capability-item{gap:20px;font-size:28px}.capability-item svg{width:18px;height:18px}}@media(prefers-reduced-motion:reduce){.capability-marquee .capability-track{animation:none!important}.capability-marquee{overflow-x:auto}}
+
+
+/* Capability strip v2 — fix legacy .marquee-track span rule overriding large type. */
+.capability-marquee{
+  padding:30px 0!important;
+  background:radial-gradient(ellipse at 52% 120%,#193d64 0%,transparent 58%),#081320!important;
+  border-top:1px solid #25456a;
+  border-bottom:1px solid #25456a;
+}
+.capability-marquee::before,.capability-marquee::after{
+  content:"";position:absolute;top:0;bottom:0;width:clamp(20px,5vw,90px);z-index:2;pointer-events:none
+}
+.capability-marquee::before{left:0;background:linear-gradient(90deg,#081320,transparent)}
+.capability-marquee::after{right:0;background:linear-gradient(270deg,#081320,transparent)}
+.capability-marquee .capability-track{animation-duration:42s!important}
+.capability-marquee .capability-group{gap:36px;padding-right:36px}
+.capability-marquee .capability-item{
+  display:inline-flex;align-items:center;gap:24px;flex:none;
+  font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:clamp(30px,3.25vw,58px);font-weight:800;letter-spacing:-.055em;line-height:1.18;
+  text-transform:none
+}
+.capability-marquee .marquee-track .capability-item>span{
+  font:inherit;letter-spacing:inherit;font-size:inherit;font-weight:inherit;
+  line-height:inherit;padding:0;color:#f8fbff
+}
+.capability-marquee .marquee-track .capability-item.capability-outline>span{
+  color:transparent;-webkit-text-stroke:1.4px #b6c5d9
+}
+.capability-marquee .capability-item svg{
+  width:34px;height:34px;flex:none;color:#50b9e4;filter:drop-shadow(0 0 9px #3c90e875)
+}
+.capability-marquee .capability-item:nth-child(2n) svg{color:#5c86ef}
+@media(max-width:767.98px){
+  .capability-marquee{padding:23px 0!important}
+  .capability-marquee .capability-group{gap:23px;padding-right:23px}
+  .capability-marquee .capability-item{font-size:32px;gap:17px}
+  .capability-marquee .capability-item svg{width:25px;height:25px}
+}
