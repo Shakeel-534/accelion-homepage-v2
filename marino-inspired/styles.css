@@ -290,3 +290,10 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 .verticals-rows-section .verticals-accent{margin-top:clamp(22px,2.5vw,38px);width:clamp(190px,23vw,420px)}
 @media(max-width:991.98px){.verticals-rows-section .verticals-intro h2{font-size:clamp(36px,6vw,62px)}.verticals-rows-section .verticals-lead{max-width:680px;margin-left:0}}
 @media(max-width:575.98px){.verticals-rows-section .verticals-intro h2{font-size:clamp(33px,8vw,45px)}.verticals-rows-section .verticals-intro h2 br{display:none}}
+
+/* Match Section 3 heading and description typography to Section 2 (Business Challenge). */
+.verticals-rows-section .verticals-intro h2{font-size:clamp(37px,3.3vw,64px);line-height:1.18;font-weight:800;letter-spacing:-.055em;text-wrap:pretty}
+.verticals-rows-section .verticals-intro h2 strong{font-weight:800}
+.verticals-rows-section .verticals-lead{font-size:clamp(16px,1.15vw,19px);font-weight:400;line-height:1.8;color:#536478;max-width:100%}
+@media(max-width:991.98px){.verticals-rows-section .verticals-intro h2{font-size:clamp(33px,6vw,54px)}}
+@media(max-width:767.98px){.verticals-rows-section .verticals-intro h2{font-size:clamp(31px,8vw,43px)}}
