@@ -41,27 +41,7 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
     .from('.hero-description-row .growth-card', { y: 35, autoAlpha: 0, duration: 0.85, stagger: 0.12 }, '-=0.55')
     .from('.hero-actions, .hero-footnote', { y: 18, autoAlpha: 0, duration: 0.65, stagger: 0.12 }, '-=0.5');
 
-  gsap.utils.toArray('.section').forEach(section => {
-    const targets = section.querySelectorAll('h2, .eyebrow, .section-lead, .card, .step, .service, .actions');
-    if (!targets.length) return;
-    gsap.from(targets, {
-      y: 42,
-      autoAlpha: 0,
-      duration: 0.85,
-      stagger: 0.09,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
-      scrollTrigger: { trigger: section, start: 'top 82%', once: true }
-    });
-  });
 
-  gsap.utils.toArray('.inline-visual').forEach((visual, index) => {
-    gsap.to(visual, {
-      y: index % 2 ? -12 : 12,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.2 }
-    });
-  });
 }
 
 
@@ -79,9 +59,7 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
   let visible = false;
   let paused = false;
   let lastInteraction = 0;
-  let scrollStory = null;
-  let lastScrollProgress = -1;
-  const activate = index => {
+    const activate = index => {
     const next = Math.max(0, Math.min(steps.length - 1, index));
     if (next === current) return;
     current = next;
@@ -123,43 +101,6 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
       activate((current + 1) % steps.length);
     }, 3800);
   }
-  if (!window.gsap || !window.ScrollTrigger || reduceMotion) return;
-  gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 992px)', () => {
-    section.classList.add('is-story-pinned');
-    scrollStory = ScrollTrigger.create({
-      trigger: section,
-      start: 'top top',
-      end: () => '+=' + Math.max(window.innerHeight * 3.5, 1900),
-      pin: true,
-      pinSpacing: true,
-      scrub: .5,
-      onUpdate: self => {
-        if (Math.abs(self.progress - lastScrollProgress) > .003) {
-          lastScrollProgress = self.progress;
-          markInteraction();
-          activate(Math.round(self.progress * (steps.length - 1)));
-        }
-      },
-      invalidateOnRefresh: true
-    });
-    return () => {
-      scrollStory.kill();
-      scrollStory = null;
-      lastScrollProgress = -1;
-      section.classList.remove('is-story-pinned');
-      activate(0);
-    };
-  });
-  mm.add('(max-width: 991px)', () => {
-    const triggers = steps.map((step, index) => ScrollTrigger.create({
-      trigger: step,
-      start: 'top 80%',
-      end: 'bottom 20%',
-      onEnter: () => { markInteraction(); activate(index); },
-      onEnterBack: () => { markInteraction(); activate(index); }
-    }));
-    return () => triggers.forEach(trigger => trigger.kill());
-  });
+  // No GSAP scroll pinning or scrub: normal page scrolling is preserved.
+
 })();
