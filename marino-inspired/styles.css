@@ -21,3 +21,6 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 
 /* Editorial headline as approved reference */
 .hero .hero-headline{font-size:clamp(42px,5.25vw,96px);letter-spacing:-.065em;line-height:1.28;font-weight:600}.hero-headline .headline-line{display:flex;align-items:center;gap:20px;white-space:nowrap}.hero-headline .line-middle,.hero-headline .line-last{padding-left:0}.hero-headline .visual-top{width:clamp(95px,8vw,150px);height:clamp(60px,5vw,90px);margin-left:0}.hero-headline .visual-left{width:clamp(100px,9vw,160px);height:clamp(60px,5.5vw,95px);margin-right:0}.hero-headline .line-last{display:block}@media(max-width:1199.98px){.hero .hero-headline{font-size:clamp(40px,5vw,76px)}.hero-headline .headline-line{white-space:normal}}@media(max-width:767.98px){.hero .hero-headline{font-size:clamp(38px,8.5vw,62px);line-height:1.15}.hero-headline .headline-line{display:block;white-space:normal}.hero-headline .inline-visual{display:inline-block;vertical-align:middle;width:76px;height:48px;margin:0 5px;border-radius:12px}}
+
+/* Remove superseded hero badges and inline description; three content columns below headline carry the messaging. */
+.hero .float-pill,.hero .hero-description{display:none!important}
