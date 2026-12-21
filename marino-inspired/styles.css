@@ -206,3 +206,13 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 @media(min-width:1200px){.challenge-bop .challenge-bop-title{max-width:90%}.challenge-bop .row.justify-content-end>.col-lg-7{width:56%;max-width:900px}}
 @media(max-width:991.98px){.challenge-bop .challenge-bop-title{max-width:100%}.challenge-bop .challenge-bop-art{right:-18%;width:78%}}
 @media(max-width:767.98px){.challenge-bop.container-fluid{padding-left:20px!important;padding-right:20px!important}.challenge-bop .challenge-bop-title{font-size:clamp(32px,7.7vw,45px)}.challenge-bop .row.justify-content-end>.col-lg-7{width:100%}}
+
+/* Business Challenge: true side-by-side 50/50 full-width Bootstrap columns. */
+.challenge-bop .challenge-bop-layout{--bs-gutter-x:clamp(36px,5vw,100px);margin-left:calc(var(--bs-gutter-x)*-.5);margin-right:calc(var(--bs-gutter-x)*-.5);width:auto}
+.challenge-bop .challenge-bop-layout>[class*="col-"]{padding-left:calc(var(--bs-gutter-x)*.5);padding-right:calc(var(--bs-gutter-x)*.5)}
+.challenge-bop .challenge-bop-layout .challenge-bop-intro{max-width:100%}
+.challenge-bop .challenge-bop-layout .challenge-bop-title{max-width:100%;font-size:clamp(37px,3.3vw,64px);line-height:1.18;text-wrap:pretty}
+.challenge-bop .challenge-bop-layout .challenge-bop-copy{max-width:100%;padding-top:clamp(0px,5vw,100px)}
+.challenge-bop .challenge-bop-layout .challenge-bop-rule{width:min(65%,420px)}
+@media(max-width:991.98px){.challenge-bop .challenge-bop-layout{--bs-gutter-x:24px}.challenge-bop .challenge-bop-layout .challenge-bop-title{font-size:clamp(33px,6vw,54px)}.challenge-bop .challenge-bop-layout .challenge-bop-copy{padding-top:0}}
+@media(max-width:767.98px){.challenge-bop .challenge-bop-layout{--bs-gutter-x:0px}.challenge-bop .challenge-bop-layout .challenge-bop-title{font-size:clamp(31px,8vw,43px)}}
