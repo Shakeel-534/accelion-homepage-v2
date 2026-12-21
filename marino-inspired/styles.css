@@ -164,3 +164,12 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 @media(max-width:991.98px){.challenge-ref .challenge-label-col{padding-top:0}.challenge-ref .challenge-dot{display:none}.challenge-ref .challenge-statement{margin-bottom:26px}}
 @media(max-width:767.98px){.challenge-ref .challenge-narrative p{font-size:clamp(20px,5vw,27px);line-height:1.55;margin-bottom:23px}.challenge-ref .challenge-statement{font-size:clamp(28px,7vw,39px)}.challenge-ref .challenge-footer{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.challenge-ref .challenge-link{transition:none}}
+
+/* Section 2 heading: stacked eyebrow and editorial title, per approved reference. */
+.challenge-ref .challenge-section-heading{width:100%;margin-bottom:clamp(35px,5vw,70px)}
+.challenge-ref .challenge-section-heading>.eyebrow{display:block;margin-bottom:18px;color:#376bd3;font-size:clamp(11px,.8vw,14px);font-weight:750;letter-spacing:.12em}
+.challenge-ref .challenge-section-heading .challenge-statement{max-width:1350px;margin:0;font-size:clamp(36px,4.25vw,76px);font-weight:400;line-height:1.16;letter-spacing:-.055em;color:#192432}
+.challenge-ref .challenge-section-heading .challenge-statement strong{font-weight:800;color:#111e30}
+.challenge-ref .challenge-label-col{justify-content:flex-start;padding-top:10px}
+@media(max-width:991.98px){.challenge-ref .challenge-section-heading .challenge-statement{font-size:clamp(32px,5.6vw,56px)}}
+@media(max-width:767.98px){.challenge-ref .challenge-section-heading{margin-bottom:25px}.challenge-ref .challenge-section-heading .challenge-statement{font-size:clamp(29px,7.3vw,42px);line-height:1.2}}
