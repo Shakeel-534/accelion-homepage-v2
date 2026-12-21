@@ -61,7 +61,7 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
   let paused = false;
   let lastInteraction = 0;
     const activate = index => {
-    const next = Math.max(0, Math.min(steps.length - 1, index));
+    const next = index < 0 ? -1 : Math.max(0, Math.min(steps.length - 1, index));
     if (next === current) return;
     current = next;
     steps.forEach((step, i) => {
@@ -69,17 +69,17 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
       step.classList.toggle('is-active', active);
       step.setAttribute('aria-current', active ? 'step' : 'false');
     });
-    if (number) number.textContent = String(next + 1).padStart(2, '0');
-    if (fill) fill.style.transform = 'scaleX(' + ((next + 1) / steps.length) + ')';
+    if (number) number.textContent = String(Math.max(0,next + 1)).padStart(2, '0');
+    if (fill) fill.style.transform = 'scaleX(' + (Math.max(0,next + 1) / steps.length) + ')';
     // Align the timeline indicator with the actual hovered industry's icon.
-    if (list) {
+    if (list && next >= 0) {
       const icon = steps[next].querySelector('.industry-story-icon') || steps[next];
       const listRect = list.getBoundingClientRect();
       const iconRect = icon.getBoundingClientRect();
       list.style.setProperty('--story-position', (iconRect.top + iconRect.height / 2 - listRect.top) + 'px');
     }
   };
-  activate(0);
+  activate(-1);
   window.addEventListener('resize', () => { if (current >= 0) activatePosition(current); }, { passive: true });
   function activatePosition(index) {
     if (!list) return;
@@ -94,10 +94,10 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
   visibilityObserver.observe(section);
   const markInteraction = () => { lastInteraction = Date.now(); };
   section.addEventListener('mouseenter', () => { paused = true; });
-  section.addEventListener('mouseleave', () => { paused = false; });
+  section.addEventListener('mouseleave', () => { paused = false; activate(-1); });
   section.addEventListener('focusin', () => { paused = true; });
   section.addEventListener('focusout', event => {
-    if (!section.contains(event.relatedTarget)) paused = false;
+    if (!section.contains(event.relatedTarget)) { paused = false; activate(-1); }
   });
   steps.forEach((step, i) => {
     step.addEventListener('pointerenter', event => {
@@ -111,14 +111,7 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
   window.addEventListener('keydown', event => {
     if (['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(event.key)) markInteraction();
   });
-  // Auto-advance every 3.8 seconds when section is visible and the visitor is idle.
-  // User scroll always wins; never move the page automatically.
-  if (!reduceMotion) {
-    window.setInterval(() => {
-      if (!visible || paused || document.hidden || Date.now() - lastInteraction < 4500) return;
-      activate((current + 1) % steps.length);
-    }, 3800);
-  }
+  // Hover/focus/tap controls the accordion; no automatic tab cycling.
   // No GSAP scroll pinning or scrub: normal page scrolling is preserved.
 
 })();
