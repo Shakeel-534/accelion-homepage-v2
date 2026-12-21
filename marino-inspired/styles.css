@@ -297,3 +297,23 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 .verticals-rows-section .verticals-lead{font-size:clamp(16px,1.15vw,19px);font-weight:400;line-height:1.8;color:#536478;max-width:100%}
 @media(max-width:991.98px){.verticals-rows-section .verticals-intro h2{font-size:clamp(33px,6vw,54px)}}
 @media(max-width:767.98px){.verticals-rows-section .verticals-intro h2{font-size:clamp(31px,8vw,43px)}}
+
+/* Section 4: full-width four-stage process, matching Section 2/3 heading hierarchy. */
+.approach-process-section.container-fluid{width:100%;max-width:none!important;padding:clamp(78px,8vw,135px) clamp(24px,5.25vw,104px)!important;background:#fff}
+.approach-process-intro{margin-bottom:clamp(38px,5vw,76px)}
+.approach-process-intro .eyebrow{display:block;color:#3863d6;font-size:clamp(12px,.8vw,14px);font-weight:800;letter-spacing:.12em;margin:0 0 23px}
+.approach-process-intro h2{font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(37px,3.3vw,64px);font-weight:800;line-height:1.18;letter-spacing:-.055em;color:var(--ink);margin:0;max-width:100%;text-wrap:pretty}
+.approach-process-intro h2 strong{font-weight:800}
+.approach-process-accent{display:block;width:min(65%,420px);height:6px;margin-top:clamp(24px,2.5vw,39px);background:linear-gradient(90deg,#3863d6,#40bcd2)}
+.approach-process-intro .col-lg-6:last-child{align-self:center}
+.approach-process-lead{font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(16px,1.15vw,19px);font-weight:400;line-height:1.8;color:#536478;margin:0 0 17px}
+.approach-process-grid{--bs-gutter-x:clamp(22px,2vw,38px)}
+.approach-process-step{border-top:3px solid #192635;padding-top:25px;height:100%;transition:border-color .25s ease}
+.approach-process-step:hover{border-color:#3863d6}
+.approach-process-number{display:block;font-size:13px;font-weight:800;color:#3863d6;margin-bottom:19px;letter-spacing:.05em}
+.approach-process-step h3{font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(23px,1.8vw,32px);font-weight:800;letter-spacing:-.045em;line-height:1.2;color:#192635;margin:0 0 15px}
+.approach-process-step strong{display:block;font-size:15px;line-height:1.55;color:#26384c;font-weight:700;margin-bottom:14px}
+.approach-process-step p{font-size:15px;line-height:1.75;color:#5c697a;margin:0}
+@media(max-width:991.98px){.approach-process-intro h2{font-size:clamp(33px,6vw,54px)}.approach-process-section.container-fluid{padding-left:32px!important;padding-right:32px!important}}
+@media(max-width:767.98px){.approach-process-intro h2{font-size:clamp(31px,8vw,43px)}.approach-process-section.container-fluid{padding-left:20px!important;padding-right:20px!important}.approach-process-grid{row-gap:35px}}
+@media(prefers-reduced-motion:reduce){.approach-process-step{transition:none}}
