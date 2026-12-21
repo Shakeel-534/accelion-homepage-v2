@@ -332,3 +332,13 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 
 /* Section 4: remove top accent border from each process card. */
 .approach-process-step::after{display:none!important}
+
+/* ACCELION custom gradient SVG icons and subtle action detail for process cards */
+.approach-process-step{padding-top:clamp(28px,2.2vw,38px);padding-bottom:58px}
+.approach-process-icon{position:absolute;right:22px;top:22px;width:76px;height:76px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#f1f4ff,#e4f9fc);box-shadow:inset 0 1px 0 #fff;transition:transform .3s ease,box-shadow .3s ease}
+.approach-process-icon img{display:block;width:49px;height:49px}
+.approach-process-step:hover .approach-process-icon{transform:translateY(-3px) rotate(-4deg);box-shadow:0 10px 22px rgba(56,99,214,.13)}
+.approach-process-step::before{background:linear-gradient(145deg,rgba(56,99,214,.07),rgba(64,188,210,.09))}
+.approach-process-step .approach-process-number{padding-right:85px;margin-bottom:28px}
+@media(max-width:575.98px){.approach-process-icon{width:64px;height:64px;right:18px;top:18px}.approach-process-icon img{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.approach-process-icon{transition:none}.approach-process-step:hover .approach-process-icon{transform:none}}
