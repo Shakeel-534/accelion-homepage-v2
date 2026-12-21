@@ -147,3 +147,20 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 .challenge-conclusion p:last-child{margin-bottom:0}.challenge-conclusion strong{color:#1a283c}
 @media(max-width:991.98px){.challenge-editorial .challenge-side-mark{display:none}.challenge-editorial .challenge-statement{line-height:1.35}}
 @media(max-width:767.98px){.challenge-point{padding:15px 0}.challenge-points{margin-top:22px!important}.challenge-conclusion{padding:22px 18px;gap:14px}.challenge-conclusion-icon{font-size:25px}}
+
+/* Reference-aligned Section 2: open editorial layout, large highlighted copy. */
+.challenge-ref{background:#f7f8fb;padding-top:clamp(75px,8vw,135px);padding-bottom:clamp(75px,8vw,135px)}
+.challenge-ref .challenge-label-col{position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding-top:12px}
+.challenge-ref .challenge-dot{width:18px;height:18px;border-radius:50%;background:#172336;margin-right:24px}
+.challenge-ref .challenge-statement{font-size:clamp(29px,2.7vw,49px);font-weight:500;line-height:1.42;letter-spacing:-.055em;margin:0 0 42px;max-width:1120px}
+.challenge-ref .challenge-narrative{max-width:1120px}
+.challenge-ref .challenge-narrative p{font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:clamp(21px,2.1vw,35px);line-height:1.53;letter-spacing:-.04em;font-weight:450;color:#202936;margin:0 0 30px}
+.challenge-ref .challenge-highlight{background:linear-gradient(100deg,#d9e2ff,#c8edfa);box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:.6em;padding:.025em .22em;color:inherit}
+.challenge-ref .challenge-narrative strong{font-weight:700;color:#15233c}
+.challenge-ref .challenge-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:28px}
+.challenge-ref .challenge-footer-mark{font-size:33px;color:#3977d8}
+.challenge-ref .challenge-link{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-width:190px;padding:13px 24px;border-radius:100px;background:linear-gradient(105deg,#3863d6,#40bcd2);color:#fff;text-decoration:none;font-size:13px;font-weight:700;transition:transform .25s ease}
+.challenge-ref .challenge-link:hover{transform:translateY(-3px)}
+@media(max-width:991.98px){.challenge-ref .challenge-label-col{padding-top:0}.challenge-ref .challenge-dot{display:none}.challenge-ref .challenge-statement{margin-bottom:26px}}
+@media(max-width:767.98px){.challenge-ref .challenge-narrative p{font-size:clamp(20px,5vw,27px);line-height:1.55;margin-bottom:23px}.challenge-ref .challenge-statement{font-size:clamp(28px,7vw,39px)}.challenge-ref .challenge-footer{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.challenge-ref .challenge-link{transition:none}}
