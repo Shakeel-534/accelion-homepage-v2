@@ -5,3 +5,7 @@
 
 /* Wider desktop content container — 1600px */
 @media(min-width:1201px){.site-header{max-width:1600px}.hero-content,.hero-footnote{max-width:1600px}.wrap,.section.wrap,.footer-inner{max-width:1600px}}
+
+/* Hero headline: balanced Marino-style editorial line composition at 1600px */
+@media(min-width:1201px){.marino-headline{font-size:clamp(62px,5.5vw,100px)!important;line-height:1.16!important;letter-spacing:-.063em!important}.marino-headline .headline-line{width:100%;max-width:100%;white-space:nowrap}.marino-headline .line-middle{padding-left:13%}.marino-headline .line-last{padding-left:8%}.marino-headline .headline-final{padding-left:2%;font-size:.88em}.marino-headline .visual-top{width:135px;height:76px;margin-left:24px}.marino-headline .visual-left{width:145px;height:82px;margin-right:25px}.marino-headline .pill-right{right:4%;top:12px}.marino-headline .pill-left{left:0;top:14px}.hero-bottom{margin-left:28%;margin-top:38px}.hero-content{max-width:1600px}}
+@media(min-width:1201px) and (max-width:1500px){.marino-headline{font-size:5.45vw!important}.marino-headline .pill-right{right:0}.marino-headline .visual-top{width:10vw}.marino-headline .visual-left{width:10vw}}
