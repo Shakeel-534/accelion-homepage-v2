@@ -65,15 +65,53 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
 }
 
 
-// Section 5: staggered industry-card entrance. Hover motion stays CSS-only.
-if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  gsap.from('#industries .industry-col', {
-    y: 52,
-    autoAlpha: 0,
-    duration: 0.85,
-    stagger: 0.11,
-    ease: 'power3.out',
-    clearProps: 'transform,opacity,visibility',
-    scrollTrigger: { trigger: '#industries .industries-grid', start: 'top 86%', once: true }
+
+// Section 5: five-step scroll story; pinned only on desktop with motion enabled.
+// Scroll remains reversible. Small screens retain all readable content.
+(() => {
+  const section = document.querySelector('#industries');
+  if (!section) return;
+  const steps = [...section.querySelectorAll('[data-industry-step]')];
+  const number = section.querySelector('.industry-progress-current');
+  const fill = section.querySelector('.industry-progress-fill');
+  let current = -1;
+  const activate = index => {
+    const next = Math.max(0, Math.min(steps.length - 1, index));
+    if (next === current) return;
+    current = next;
+    steps.forEach((step, i) => step.classList.toggle('is-active', i === next));
+    if (number) number.textContent = String(next + 1).padStart(2, '0');
+    if (fill) fill.style.transform = 'scaleX(' + ((next + 1) / steps.length) + ')';
+  };
+  activate(0);
+  if (!window.gsap || !window.ScrollTrigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 992px)', () => {
+    section.classList.add('is-story-pinned');
+    const story = ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      end: () => '+=' + Math.max(window.innerHeight * 3.5, 1900),
+      pin: true,
+      pinSpacing: true,
+      scrub: 0.5,
+      snap: {
+        snapTo: value => Math.round(value * (steps.length - 1)) / (steps.length - 1),
+        duration: { min: 0.15, max: 0.35 },
+        delay: 0.08,
+        ease: 'power1.inOut'
+      },
+      onUpdate: self => activate(Math.round(self.progress * (steps.length - 1))),
+      invalidateOnRefresh: true
+    });
+    return () => { story.kill(); section.classList.remove('is-story-pinned'); activate(0); };
   });
-}
+  mm.add('(max-width: 991px)', () => {
+    const observers = steps.map((step, index) => ScrollTrigger.create({
+      trigger: step, start: 'top 80%', end: 'bottom 20%',
+      onEnter: () => activate(index), onEnterBack: () => activate(index)
+    }));
+    return () => { observers.forEach(observer => observer.kill()); activate(0); };
+  });
+})();
