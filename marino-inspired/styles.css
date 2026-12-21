@@ -216,3 +216,41 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 .challenge-bop .challenge-bop-layout .challenge-bop-rule{width:min(65%,420px)}
 @media(max-width:991.98px){.challenge-bop .challenge-bop-layout{--bs-gutter-x:24px}.challenge-bop .challenge-bop-layout .challenge-bop-title{font-size:clamp(33px,6vw,54px)}.challenge-bop .challenge-bop-layout .challenge-bop-copy{padding-top:0}}
 @media(max-width:767.98px){.challenge-bop .challenge-bop-layout{--bs-gutter-x:0px}.challenge-bop .challenge-bop-layout .challenge-bop-title{font-size:clamp(31px,8vw,43px)}}
+
+/* Section 3 — ACCELION's three verticals: full-width Bootstrap grid, brand-led cards. */
+.verticals-section.container-fluid{max-width:none!important;width:100%;padding:clamp(78px,8vw,135px) clamp(24px,5.25vw,104px)!important;background:linear-gradient(155deg,#f7faff 0%,#fff 52%,#f2fbfd 100%)}
+.verticals-intro{margin-bottom:clamp(38px,4vw,72px)}
+.verticals-intro .eyebrow{display:block;color:#3863d6;font-size:12px;font-weight:800;letter-spacing:.12em;margin-bottom:20px}
+.verticals-intro h2{font-family:"Plus Jakarta Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:#172332;font-size:clamp(36px,4vw,72px);line-height:1.12;letter-spacing:-.06em;font-weight:450;margin:0;max-width:1000px}
+.verticals-intro h2 strong{font-weight:800}
+.verticals-accent{display:block;width:min(270px,50%);height:6px;background:linear-gradient(90deg,#3863d6,#40bcd2);margin-top:29px}
+.verticals-lead{font-size:clamp(16px,1.2vw,20px);line-height:1.75;color:#556579;margin:0 0 7px;max-width:580px}
+.verticals-grid{align-items:stretch}
+.vertical-card{position:relative;border:1px solid #dfeaf4;border-radius:26px;padding:clamp(23px,2.25vw,39px);background:linear-gradient(145deg,#f2f7ff,#fff 65%);box-shadow:0 18px 48px #244d730b;transition:transform .3s ease,box-shadow .3s ease;overflow:hidden}
+.vertical-card:hover{transform:translateY(-7px);box-shadow:0 26px 55px #244d7318}
+.vertical-grow{background:linear-gradient(145deg,#f5f4ff,#fff 65%)}
+.vertical-accelerate{background:linear-gradient(145deg,#eefcfc,#fff 65%)}
+.vertical-number{font-size:13px;font-weight:800;letter-spacing:.09em;color:#3863d6}
+.vertical-grow .vertical-number,.vertical-grow .vertical-capabilities h5{color:#6952ce}
+.vertical-accelerate .vertical-number,.vertical-accelerate .vertical-capabilities h5{color:#087f94}
+.vertical-icon{display:grid;place-items:center;width:74px;height:74px;border-radius:22px;background:linear-gradient(130deg,#d8e7ff,#b7ebf4);color:#256bc2;flex:none}
+.vertical-grow .vertical-icon{background:linear-gradient(130deg,#e4dcff,#f1e9ff);color:#7953cb}
+.vertical-accelerate .vertical-icon{background:linear-gradient(130deg,#c5f0ef,#d8f9fa);color:#008f9c}
+.vertical-icon svg{width:43px;height:43px}
+.vertical-name{font-size:clamp(35px,3vw,54px);line-height:1.08;letter-spacing:-.055em;color:#152333;font-weight:800;margin:20px 0 12px}
+.vertical-service-name{font-size:clamp(19px,1.45vw,25px);letter-spacing:-.035em;font-weight:750;line-height:1.25;margin:0 0 14px;color:#202e3c}
+.vertical-tagline{font-size:16px;line-height:1.55;color:#30435a;font-weight:700;margin:0 0 18px}
+.vertical-description{font-size:14px;line-height:1.75;color:#617084;margin:0 0 25px}
+.vertical-capabilities{border-top:1px solid #d8e5ef;padding-top:22px;margin-bottom:28px}
+.vertical-capabilities h5{font-size:15px;font-weight:800;color:#3863d6;margin:0 0 17px}
+.vertical-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 17px}
+.vertical-list li{position:relative;padding-left:20px;font-size:12.5px;line-height:1.5;color:#36465b;overflow-wrap:anywhere}
+.vertical-list li:before{content:"✓";position:absolute;left:0;top:0;color:#238cc7;font-weight:800}
+.vertical-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(105deg,#3863d6,#40bcd2);border-radius:100px;padding:16px 21px;color:#fff;text-decoration:none;font-size:13px;font-weight:750;line-height:1.3}
+.vertical-cta:hover{color:#fff;filter:brightness(1.06)}
+.vertical-grow .vertical-cta{background:linear-gradient(105deg,#6047c7,#9b65e4)}
+.vertical-accelerate .vertical-cta{background:linear-gradient(105deg,#087a8d,#20b9c6)}
+.vertical-cta span{font-size:20px;line-height:1}
+@media(max-width:1199.98px){.vertical-list{grid-template-columns:repeat(2,minmax(0,1fr))}.vertical-card{padding:30px}}
+@media(max-width:767.98px){.verticals-section.container-fluid{padding-left:20px!important;padding-right:20px!important}.vertical-list{grid-template-columns:1fr}.vertical-card{padding:24px}.vertical-name{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.vertical-card{transition:none}}
