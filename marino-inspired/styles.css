@@ -60,3 +60,18 @@ body{background:var(--paper)}.site-header.container-fluid,.hero-content.containe
 /* Subtle editorial interactions; GSAP owns entrance motion */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.nav-pill>a:not(.nav-cta),.services-trigger{transition:color .2s ease}.nav-pill>a:not(.nav-cta):hover,.services-trigger:hover{color:#3863d6}.hero-actions .btn,.nav-cta{transition:transform .25s ease,box-shadow .25s ease}.hero-actions .btn:hover,.nav-cta:hover{transform:translateY(-3px)}.section .card,.section .service{transition:transform .3s ease,box-shadow .3s ease}.section .card:hover,.section .service:hover{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Original Marino-inspired motion artwork, entirely SVG/CSS (no external video). */
+.hero-headline .hero-motion{position:relative;display:inline-flex;overflow:hidden;vertical-align:middle;flex:none;border-radius:18px;background:linear-gradient(130deg,#315dd3,#46bfd0);isolation:isolate}
+.hero-motion svg{display:block;width:100%;height:100%;object-fit:cover}
+.hero-motion .motion-orbit{transform-origin:86px 45px;animation:accelionOrbit 9s linear infinite}
+.hero-motion .motion-grid{animation:accelionGrid 5s ease-in-out infinite alternate}
+.hero-motion .motion-ripples{transform-origin:23px 92px;animation:accelionRipple 6s ease-in-out infinite alternate}
+.hero-motion .motion-beam{animation:accelionBeam 5s ease-in-out infinite alternate}
+.hero-motion .motion-spark{animation:accelionSpark 3.2s ease-in-out infinite alternate}
+@keyframes accelionOrbit{to{transform:rotate(360deg)}}
+@keyframes accelionGrid{to{transform:translateX(9px);opacity:.5}}
+@keyframes accelionRipple{to{transform:scale(1.25);opacity:.35}}
+@keyframes accelionBeam{to{transform:translateY(12px);opacity:.2}}
+@keyframes accelionSpark{to{transform:translate(10px,14px);opacity:.25}}
+@media(prefers-reduced-motion:reduce){.hero-motion .motion-orbit,.hero-motion .motion-grid,.hero-motion .motion-ripples,.hero-motion .motion-beam,.hero-motion .motion-spark{animation:none!important}}
